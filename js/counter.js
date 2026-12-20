@@ -1,11 +1,20 @@
+
 const dhikrList = [
-    { id: "istighfar", title: "أستغفر الله" },
-    { id: "tasbih", title: "سبحان الله" },
-    { id: "hamd", title: "الحمد لله" },
-    { id: "salawat", title: "اللهم صل وسلم على نبينا محمد" }
+    { id: "istighfar", key: "istighfar" },
+    { id: "tasbih", key: "tasbih" },
+    { id: "hamd", key: "hamd" },
+    { id: "salawat", key: "salawat" }
 ];
 
 const STORAGE_KEY = "sadaqah_dhikr_counts";
+
+function getLanguage() {
+    return document.documentElement.lang || "ar";
+}
+
+function translate(key) {
+    return window.t ? window.t(key) : key;
+}
 
 function loadCounts() {
     let saved = {};
@@ -18,9 +27,8 @@ function loadCounts() {
 
     const result = {};
 
-    dhikrList.forEach(function (dhikr) {
+    dhikrList.forEach(dhikr => {
         const value = saved[dhikr.id];
-
         result[dhikr.id] =
             Number.isSafeInteger(value) && value >= 0 ? value : 0;
     });
@@ -34,67 +42,47 @@ function saveCounts() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(counts));
     } catch (error) {
-        console.error("تعذر حفظ الأذكار:", error);
+        console.error("Unable to save dhikr counts:", error);
     }
 }
 
 function getTotal() {
-    let total = 0;
-
-    dhikrList.forEach(function (dhikr) {
-        total += counts[dhikr.id];
-    });
-
-    return total;
+    return Object.values(counts).reduce((sum, value) => sum + value, 0);
 }
 
 function updateDisplay(id) {
     const countElement = document.getElementById("count-" + id);
     const totalElement = document.getElementById("total-count");
 
-    if (countElement) {
-        countElement.textContent = counts[id];
-    }
-
-    if (totalElement) {
-        totalElement.textContent = getTotal();
-    }
+    if (countElement) countElement.textContent = counts[id];
+    if (totalElement) totalElement.textContent = getTotal();
 }
 
 function addDhikr(id, amount) {
-    if (!Object.prototype.hasOwnProperty.call(counts, id)) {
-        return;
-    }
-
-    if ([1, 33, 100].indexOf(amount) === -1) {
-        return;
-    }
+    if (!Object.prototype.hasOwnProperty.call(counts, id)) return;
+    if (![1, 33, 100].includes(amount)) return;
 
     if (counts[id] > Number.MAX_SAFE_INTEGER - amount) {
-        alert("وصل العداد إلى الحد الأقصى.");
+        alert(translate("maxCount"));
         return;
     }
 
     counts[id] += amount;
-
     saveCounts();
     updateDisplay(id);
 }
 
 function renderDhikr() {
     const container = document.getElementById("dhikr-container");
+    if (!container) return;
 
-    if (!container) {
-        return;
-    }
-
-    container.innerHTML = "";
+    container.replaceChildren();
 
     const totalBox = document.createElement("div");
     totalBox.className = "total-counter";
 
     const totalTitle = document.createElement("p");
-    totalTitle.textContent = "مجموع أذكارك";
+    totalTitle.textContent = translate("totalDhikr");
 
     const totalNumber = document.createElement("div");
     totalNumber.id = "total-count";
@@ -102,18 +90,15 @@ function renderDhikr() {
     totalNumber.textContent = getTotal();
 
     const totalLabel = document.createElement("span");
-    totalLabel.textContent = "ذكرًا حتى الآن";
+    totalLabel.textContent = translate("dhikrUntilNow");
 
-    totalBox.appendChild(totalTitle);
-    totalBox.appendChild(totalNumber);
-    totalBox.appendChild(totalLabel);
-
+    totalBox.append(totalTitle, totalNumber, totalLabel);
     container.appendChild(totalBox);
 
     const grid = document.createElement("div");
     grid.className = "dhikr-grid";
 
-    dhikrList.forEach(function (dhikr) {
+    dhikrList.forEach(dhikr => {
         const card = document.createElement("article");
         card.className = "dhikr-card";
 
@@ -122,7 +107,7 @@ function renderDhikr() {
         icon.textContent = "✧";
 
         const title = document.createElement("h3");
-        title.textContent = dhikr.title;
+        title.textContent = translate(dhikr.key);
 
         const count = document.createElement("span");
         count.className = "dhikr-count";
@@ -132,28 +117,27 @@ function renderDhikr() {
         const actions = document.createElement("div");
         actions.className = "dhikr-actions";
 
-        [1, 33, 100].forEach(function (amount) {
+        [1, 33, 100].forEach(amount => {
             const button = document.createElement("button");
-
             button.type = "button";
             button.textContent = "+" + amount;
 
-            button.addEventListener("click", function () {
+            button.addEventListener("click", () => {
                 addDhikr(dhikr.id, amount);
             });
 
             actions.appendChild(button);
         });
 
-        card.appendChild(icon);
-        card.appendChild(title);
-        card.appendChild(count);
-        card.appendChild(actions);
-
+        card.append(icon, title, count, actions);
         grid.appendChild(card);
     });
 
     container.appendChild(grid);
 }
 
-document.addEventListener("DOMContentLoaded", renderDhikr);
+document.addEventListener("DOMContentLoaded", () => {
+    renderDhikr();
+
+    document.addEventListener("languageChanged", renderDhikr);
+});

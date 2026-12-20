@@ -1,14 +1,5 @@
+
 import { supabase } from "./supabase.js";
-
-const duas = [
-  "اللهم اغفر لها وارحمها، وعافها واعف عنها، وأكرم نزلها ووسع مدخلها.",
-  "اللهم اجعل قبرها روضة من رياض الجنة، وأنر لها فيه بنور رحمتك.",
-  "اللهم ارفع درجتها في المهديين، واخلفها في عقبها في الغابرين.",
-  "اللهم اجعل ما قدمته من خير في ميزان حسناتها، واجعلها من أهل الفردوس الأعلى.",
-  "اللهم اجمعنا بها في جنات النعيم، برحمتك يا أرحم الراحمين."
-];
-
-let currentDua = 0;
 
 const duaText = document.getElementById("dua-text");
 const previousButton = document.getElementById("previous-dua");
@@ -17,140 +8,194 @@ const copyButton = document.getElementById("copy-dua");
 const shareButton = document.getElementById("share-dua");
 const specialButton = document.getElementById("special-dua");
 
-function displayDua() {
-  if (duaText) {
-    duaText.textContent = duas[currentDua];
-  }
-}
-
-previousButton?.addEventListener("click", () => {
-  currentDua = (currentDua - 1 + duas.length) % duas.length;
-  displayDua();
-});
-
-nextButton?.addEventListener("click", () => {
-  currentDua = (currentDua + 1) % duas.length;
-  displayDua();
-});
-
-copyButton?.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(duas[currentDua]);
-    alert("تم نسخ الدعاء.");
-  } catch {
-    alert("تعذر النسخ. يمكنك تحديد الدعاء ونسخه يدويًا.");
-  }
-});
-
-shareButton?.addEventListener("click", async () => {
-  try {
-    if (navigator.share) {
-      await navigator.share({
-        title: "دعاء",
-        text: duas[currentDua]
-      });
-    } else {
-      await navigator.clipboard.writeText(duas[currentDua]);
-      alert("تم نسخ الدعاء لمشاركته.");
-    }
-  } catch (error) {
-    if (error.name !== "AbortError") {
-      alert("تعذرت المشاركة.");
-    }
-  }
-});
-
-specialButton?.addEventListener("click", () => {
-  if (duaText) {
-    duaText.textContent =
-      "اللهم ارحمها واغفر لها، وأسكنها فسيح جناتك، واجعلها من أهل الفردوس الأعلى.";
-  }
-});
-
-// إرسال دعاء الزائر إلى قاعدة البيانات
 const visitorForm = document.getElementById("visitor-dua-form");
 const visitorInput = document.getElementById("visitor-dua-text");
 const visitorStatus = document.getElementById("visitor-dua-status");
 
-visitorForm?.addEventListener("submit", async (event) => {
-  event.preventDefault();
+let currentDua = 0;
+let approvedDuas = [];
+let wallState = "loading";
 
-  const text = visitorInput.value.trim();
+function t(key) {
+    return window.t ? window.t(key) : key;
+}
 
-  if (text.length < 3 || text.length > 500) {
-    visitorStatus.textContent =
-      "يجب أن يكون الدعاء بين 3 و500 حرف.";
-    return;
-  }
+function getLanguage() {
+    return document.documentElement.lang || "ar";
+}
 
-  const submitButton = visitorForm.querySelector(
-    'button[type="submit"]'
-  );
+const specialDuas = {
+    ar: "اللهم ارحمها واغفر لها، وأسكنها فسيح جناتك، واجعلها من أهل الفردوس الأعلى.",
+    fr: "Ô Allah, accorde-lui Ta miséricorde et Ton pardon, accueille-la dans Ton vaste Paradis et accorde-lui le plus haut degré.",
+    en: "O Allah, have mercy on her and forgive her. Grant her a place in Your vast Paradise and the highest level of Paradise."
+};
 
-  if (submitButton) submitButton.disabled = true;
+function getDuas() {
+    return window.translations?.[getLanguage()]?.duaList
+        || window.translations?.ar?.duaList
+        || [];
+}
 
-  visitorStatus.textContent = "جارٍ إرسال الدعاء...";
+function displayDua() {
+    if (!duaText) return;
 
-  const { error } = await supabase
-    .from("visitor_duas")
-    .insert([
-      {
-        dua_text: text,
-        status: "pending"
-      }
-    ]);
+    const duas = getDuas();
+    currentDua = currentDua % duas.length;
+    duaText.textContent = duas[currentDua];
+}
 
-  if (submitButton) submitButton.disabled = false;
-
-  if (error) {
-    console.error("Supabase error:", error);
-    visitorStatus.textContent =
-      "تعذر إرسال الدعاء. يرجى المحاولة مرة أخرى.";
-    return;
-  }
-
-  visitorInput.value = "";
-  visitorStatus.textContent =
-    "جزاك الله خيرًا، وصل دعاؤك وسيظهر بعد مراجعته والموافقة عليه.";
+previousButton?.addEventListener("click", () => {
+    const duas = getDuas();
+    currentDua = (currentDua - 1 + duas.length) % duas.length;
+    displayDua();
 });
 
-// عرض الأدعية التي تمت الموافقة عليها فقط
-async function loadApprovedDuas() {
-  const wall = document.getElementById("approved-duas");
+nextButton?.addEventListener("click", () => {
+    const duas = getDuas();
+    currentDua = (currentDua + 1) % duas.length;
+    displayDua();
+});
 
-  if (!wall) return;
+copyButton?.addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(duaText.textContent);
+        alert(t("copied"));
+    } catch {
+        alert(t("copyFailed"));
+    }
+});
 
-  wall.textContent = "جارٍ تحميل الأدعية...";
+shareButton?.addEventListener("click", async () => {
+    try {
+        if (navigator.share) {
+            await navigator.share({
+                title: t("duaTitle"),
+                text: duaText.textContent
+            });
+        } else {
+            await navigator.clipboard.writeText(duaText.textContent);
+            alert(t("shareCopied"));
+        }
+    } catch (error) {
+        if (error.name !== "AbortError") {
+            alert(t("shareFailed"));
+        }
+    }
+});
 
-  const { data, error } = await supabase
-    .from("visitor_duas")
-    .select("id, dua_text, created_at")
-    .eq("status", "approved")
-    .order("created_at", { ascending: false });
+specialButton?.addEventListener("click", () => {
+    if (duaText) {
+        duaText.textContent = t("specialDuaText");
+    }
+});
 
-  if (error) {
-    console.error("Loading duas error:", error);
-    wall.textContent = "تعذر تحميل الأدعية حاليًا.";
-    return;
-  }
+// إرسال دعاء الزائر إلى Supabase
 
-  wall.replaceChildren();
+visitorForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-  if (!data || data.length === 0) {
-    wall.textContent = "لا توجد أدعية منشورة حتى الآن.";
-    return;
-  }
+    const text = visitorInput.value.trim();
 
-  data.forEach((dua) => {
-    const card = document.createElement("div");
-    card.className = "approved-dua-card";
+    if (text.length < 3 || text.length > 500) {
+        visitorStatus.textContent = t("invalidLength");
+        return;
+    }
 
-    const paragraph = document.createElement("p");
-    paragraph.textContent = dua.dua_text;
+    const submitButton = visitorForm.querySelector(
+        'button[type="submit"]'
+    );
 
-    card.appendChild(paragraph);
-    wall.appendChild(card);
-  });
+    if (submitButton) submitButton.disabled = true;
+
+    visitorStatus.textContent = t("sending");
+
+    try {
+        const { error } = await supabase
+            .from("visitor_duas")
+            .insert([
+                {
+                    dua_text: text,
+                    status: "pending"
+                }
+            ]);
+
+        if (error) throw error;
+
+        visitorInput.value = "";
+        visitorStatus.textContent = t("sendSuccess");
+
+    } catch (error) {
+        console.error("Supabase error:", error);
+        visitorStatus.textContent = t("sendFailed");
+
+    } finally {
+        if (submitButton) submitButton.disabled = false;
+    }
+});
+
+// عرض الأدعية المقبولة فقط
+
+function renderApprovedDuas() {
+    const wall = document.getElementById("approved-duas");
+    if (!wall) return;
+
+    wall.replaceChildren();
+
+    if (wallState === "loading") {
+        wall.textContent = t("loading");
+        return;
+    }
+
+    if (wallState === "error") {
+        wall.textContent = t("loadFailed");
+        return;
+    }
+
+    if (approvedDuas.length === 0) {
+        wall.textContent = t("emptyWall");
+        return;
+    }
+
+    approvedDuas.forEach((dua) => {
+        const card = document.createElement("div");
+        card.className = "approved-dua-card";
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = dua.dua_text;
+
+        card.appendChild(paragraph);
+        wall.appendChild(card);
+    });
 }
+
+async function loadApprovedDuas() {
+    wallState = "loading";
+    renderApprovedDuas();
+
+    const { data, error } = await supabase
+        .from("visitor_duas")
+        .select("id, dua_text, created_at")
+        .eq("status", "approved")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Loading duas error:", error);
+        wallState = "error";
+        renderApprovedDuas();
+        return;
+    }
+
+    approvedDuas = data || [];
+    wallState = "loaded";
+    renderApprovedDuas();
+}
+
+// تحديث النصوص عند تغيير اللغة
+
+document.addEventListener("languageChanged", () => {
+    displayDua();
+    renderApprovedDuas();
+});
+
 displayDua();
 loadApprovedDuas();
