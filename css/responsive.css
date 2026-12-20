@@ -1,0 +1,81 @@
+@media (max-width: 768px) {
+
+    .navbar {
+        width: 92%;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 15px 0;
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
+        font-size: 24px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    #language {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 700px;
+        padding-top: 180px;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    section:not(.hero) {
+        padding: 65px 5%;
+    }
+
+    section h2 {
+        font-size: 34px;
+    }
+
+    #dhikr-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-bottom {
+        font-size: 16px;
+        text-align: center;
+        width: 90%;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .main-button,
+    .secondary-button {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+}

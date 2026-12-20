@@ -1,0 +1,186 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Cairo", sans-serif;
+    background: #FCE8EE;
+    color: #123D32;
+    direction: rtl;
+}
+
+.admin-signature {
+    text-align: center;
+    color: #E6A3B6;
+    font-family: Georgia, serif;
+    font-size: 46px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding-top: 30px;
+    margin-bottom: 20px;
+}
+
+.admin-container {
+    position: relative;
+    z-index: 1;
+    width: min(900px, 92%);
+    margin: 0 auto 55px;
+    padding: 35px;
+    background: #FFFFFF;
+    border: 1px solid #DCE7DD;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(18, 61, 50, 0.08);
+}
+
+.admin-container > h1 {
+    text-align: center;
+    color: #123D32;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.admin-container > p {
+    text-align: center;
+    color: #43866A;
+}
+
+h2 {
+    color: #206B50;
+    margin-top: 28px;
+}
+
+#login-section {
+    max-width: 480px;
+    margin: 35px auto;
+    padding: 28px;
+    background: #F7F5EF;
+    border: 1px solid #E7EFE8;
+    border-radius: 18px;
+}
+
+#admin-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #A8BDAA;
+    border-radius: 12px;
+    background: white;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #206B50;
+    box-shadow: 0 0 0 3px rgba(32, 107, 80, 0.1);
+}
+
+button {
+    padding: 12px 22px;
+    border: 1px solid #D6B779;
+    border-radius: 12px;
+    background: #206B50;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #123D32;
+    transform: translateY(-1px);
+}
+
+.admin-actions {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+#logout-button {
+    background: #F7F5EF;
+    color: #123D32;
+    border-color: #A8BDAA;
+}
+
+#pending-duas {
+    display: grid;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+#pending-duas > div,
+.pending-dua-card {
+    padding: 22px;
+    background: #E7EFE8;
+    border: 1px solid #A8BDAA;
+    border-radius: 16px;
+    line-height: 2;
+}
+
+#pending-duas button {
+    margin: 8px 5px 0;
+}
+
+#login-message,
+#dashboard-message {
+    text-align: center;
+    margin-top: 15px;
+    color: #206B50;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .admin-container {
+        width: 94%;
+        margin: 20px auto;
+        padding: 20px 15px;
+    }
+
+    .admin-container > h1 {
+        font-size: 23px;
+    }
+
+    .admin-actions {
+        flex-direction: column;
+    }
+
+    .admin-actions button {
+        width: 100%;
+    }
+}
+.admin-container {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+.admin-container > * {
+    position: relative;
+    z-index: 1;
+}
+.admin-signature {
+    text-align: center;
+    color: #E6A3B6;
+    font-family: Georgia, serif;
+    font-size: 80px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 25px auto 18px;
+    position: relative;
+    z-index: 2;
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مساحة للدعاء والذكر والصدقة الجارية">
+    <title>صدقة جارية لروح بوبكر خيرة</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<script src="js/counter.js"></script>
+<script type="module" src="js/dua.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="#" class="logo">صدقة جارية</a>
+
+            <div class="nav-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#dhikr">الأذكار</a>
+                <a href="#dua">الأدعية</a>
+                <a href="#about">عن الموقع</a>
+            </div>
+
+            <select id="language" aria-label="اختيار اللغة">
+                <option value="ar">العربية</option>
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+            </select>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="welcome">بسم الله الرحمن الرحيم</p>
+
+                <h1>
+                    صدقة جارية لروح
+                    <span>بوبكر خيرة</span>
+                </h1>
+
+                <div class="decoration">❀</div>
+
+                <p class="hero-description">
+                    هنا مساحة للدعاء والذكر، نسأل الله أن يجعل كل حرف
+                    وكل تسبيحة نورًا ورحمةً لها.
+                </p>
+
+                <a href="#dhikr" class="main-button">
+                    ابدئي الذكر
+                </a>
+
+                <a href="#dua" class="secondary-button">
+                    اللهم ارحمها واغفر لها
+                </a>
+
+            </div>
+
+            <div class="hero-bottom">
+                اللهم اجعل قبرها روضةً من رياض الجنة
+            </div>
+
+        </section>
+
+        <section class="intro" id="about">
+            <p class="section-label">أثر طيب لا ينقطع</p>
+            <h2>مساحة للذكر والدعاء</h2>
+            <p>
+                اجعل هذه الصفحة مساحةً تملؤها كلمات الذكر والدعاء،
+                لعلها تكون سببًا في نشر الخير والأجر.
+            </p>
+        </section>
+
+        <section class="dhikr-section" id="dhikr">
+            <p class="section-label">لنذكر الله معًا</p>
+            <h2>الأذكار</h2>
+            <p>ابدئي بذكر الله، واجعلي لكل تسبيحة أثرًا جميلًا.</p>
+            <div id="dhikr-container"></div>
+        </section>
+
+        <section class="dua-section" id="dua">
+    <p class="section-label">دعاء من القلب</p>
+    <h2>أدعية للمرحومة</h2>
+    <p class="dua-intro">نسأل الله أن يتقبل دعاءنا ويجعل لها من رحمته نصيبًا.</p>
+
+    <div class="dua-card">
+        <div class="dua-decoration">❀</div>
+
+        <p id="dua-text" class="dua-text">
+            اللهم اغفر لها وارحمها، وعافها واعف عنها،
+            وأكرم نزلها ووسع مدخلها، واجعل الجنة دارها.
+        </p>
+
+        <div class="dua-buttons">
+            <button type="button" id="previous-dua">السابق</button>
+            <button type="button" id="copy-dua">نسخ الدعاء</button>
+            <button type="button" id="share-dua">مشاركة</button>
+            <button type="button" id="next-dua">التالي</button>
+        </div>
+
+        <p id="dua-status" class="dua-status" aria-live="polite"></p>
+    </div>
+
+    <button type="button" class="special-dua-button" id="special-dua">
+        اللهم ارحمها واغفر لها
+    </button>
+
+    <div class="visitor-dua">
+        <p class="section-label">دعوة صادقة</p>
+        <h2>اترك دعاءً لها</h2>
+        <p>اكتب دعاءً طيبًا، ليُراجع قبل نشره في حائط الأدعية.</p>
+
+        <form id="visitor-dua-form">
+            <textarea
+                id="visitor-dua-text"
+                rows="4"
+                maxlength="500"
+                placeholder="اكتب دعاءك هنا..."
+                required
+            ></textarea>
+
+            <button type="submit" class="submit-dua-button">
+                إرسال الدعاء
+            </button>
+        </form>
+
+        <p id="visitor-dua-status" class="dua-status" aria-live="polite"></p>
+    </div>
+
+    <div class="dua-wall">
+        <p class="section-label">كلمات طيبة</p>
+        <h2>حائط الأدعية</h2>
+        <p>ستظهر هنا أدعية الزوار بعد مراجعتها والموافقة عليها.</p>
+        <div id="approved-duas"></div>
+    </div>
+</section>
+
+    </main>
+
+    <footer class="footer">
+        <p>اللهم ارحمها رحمةً واسعة وأسكنها فسيح جناتك.</p>
+        <p>صدقة جارية لروح بوبكر خيرة © 2026</p>
+    </footer>
+
+</body>
+</html>

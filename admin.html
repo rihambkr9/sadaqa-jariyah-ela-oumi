@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة | صدقة جارية</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <div class="admin-signature">Rihem</div>
+
+    <main class="admin-container">
+        <h1>لوحة إدارة الأدعية</h1>
+        <p>صدقة جارية لروح بوبكر خيرة</p>
+
+        <section id="login-section">
+            <h2>تسجيل دخول المشرف</h2>
+
+            <form id="admin-login-form">
+                <input
+                    type="email"
+                    id="admin-email"
+                    placeholder="البريد الإلكتروني"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="admin-password"
+                    placeholder="كلمة المرور"
+                    required
+                >
+
+                <button type="submit" id="login-button">
+                    تسجيل الدخول
+                </button>
+            </form>
+
+            <p id="login-message"></p>
+        </section>
+
+        <section id="dashboard-section" hidden>
+            <div class="admin-actions">
+                <button id="refresh-button">تحديث الأدعية</button>
+                <button id="logout-button">تسجيل الخروج</button>
+            </div>
+
+            <p id="dashboard-message"></p>
+
+            <h2>الأدعية المعلّقة</h2>
+            <div id="pending-duas"></div>
+        </section>
+    </main>
+
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>
