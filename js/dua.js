@@ -127,10 +127,13 @@ visitorForm?.addEventListener("submit", async (event) => {
 
         // إرسال إشعار بالبريد بعد حفظ الدعاء
         try {
-            const { data, error: notifyError } =
+          console.log("Starting email notification...");
+          const { data, error: notifyError } =
                 await supabase.functions.invoke("notify", {
                     body: { dua_text: text }
                 });
+                console.log("Notify response:", data);
+                console.log("Notify error:", notifyError);
 
             if (notifyError) {
                 console.error("Notification error:", notifyError);
