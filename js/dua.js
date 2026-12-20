@@ -89,7 +89,8 @@ specialButton?.addEventListener("click", () => {
     }
 });
 
-// إرسال دعاء الزائر إلى Supabase
+
+// إرسال دعاء الزائر إلى Supabase وإرسال إشعار بالبريد
 
 visitorForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -124,6 +125,25 @@ visitorForm?.addEventListener("submit", async (event) => {
         visitorInput.value = "";
         visitorStatus.textContent = t("sendSuccess");
 
+        // إرسال إشعار بالبريد بعد حفظ الدعاء
+        try {
+            const { data, error: notifyError } =
+                await supabase.functions.invoke("notify", {
+                    body: { dua_text: text }
+                });
+
+            if (notifyError) {
+                console.error("Notification error:", notifyError);
+            } else {
+                console.log("Notification sent:", data);
+            }
+        } catch (notificationError) {
+            console.error(
+                "Email notification failed:",
+                notificationError
+            );
+        }
+
     } catch (error) {
         console.error("Supabase error:", error);
         visitorStatus.textContent = t("sendFailed");
@@ -132,8 +152,6 @@ visitorForm?.addEventListener("submit", async (event) => {
         if (submitButton) submitButton.disabled = false;
     }
 });
-
-// عرض الأدعية المقبولة فقط
 
 function renderApprovedDuas() {
     const wall = document.getElementById("approved-duas");
